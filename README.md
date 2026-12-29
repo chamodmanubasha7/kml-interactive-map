@@ -1,10 +1,33 @@
 # KML Interactive Map
 
-A land information platform built around **KML files**: explore their places, routes and areas on satellite and
-**OpenStreetMap** maps, measure and edit parcels, study what surrounds them, record inspections and work on them together. Every person has their own **account**: their files and land measurements are
-private to them. Uploaded files are checked, kept in their original form, and described in a
-**MySQL** database, so everything is still there after a page refresh, a browser restart or a
-server restart.
+A land information platform built around **KML files**. Upload a file, see its parcels on satellite and street maps,
+measure and edit them, study what surrounds them, and work on them with other people.
+
+![The homepage: a valley drawn in 3D from elevation data](docs/images/home.webp)
+
+**What it does**
+
+- **Measures land** on the WGS 84 ellipsoid: acres, hectares, perches, perimeter and every boundary point.
+- **Edits boundaries** on the map. Every change is a new version; the original file is never altered.
+- **Reads** KML, KMZ, GeoJSON, GPX, CSV, Shapefile and GeoPackage, and exports the same formats.
+- **Shows the surroundings:** neighbouring parcels, overlaps, roads, heights, protected areas and water, each with its source and limits.
+- **Compares** satellite pictures of different years and lays survey plans over the map.
+- **Records inspections** in the field, also without a connection.
+- **Shares lands** in projects with roles, comments and approval of boundary changes.
+- **Creates PDF reports** from the parts you choose.
+
+| Land intelligence | Dashboard |
+|---|---|
+| ![Measurements of the sample parcel beside its boundary on the satellite map](docs/images/land-intelligence.webp) | ![Totals and a map of all land records](docs/images/dashboard.webp) |
+
+Imagery in the pictures: Esri, Vantor, Earthstar Geographics, and the GIS User Community. Homepage: U.S. Geological Survey.
+
+> Measurements are calculated from map data. They do not replace a licensed survey and do not show who owns land.
+
+Every person has their own **account**; files and land records are private until their owner shares them. Everything is kept
+in a **MySQL** database and survives a restart.
+
+**Built with**
 
 - **Backend:** Java 21, Spring Boot 4.2, Spring Web MVC, Spring Security 7, Spring Data JPA / Hibernate 7, Jakarta Bean Validation, JavaMailSender (SMTP), Maven Wrapper
 - **Database:** MySQL 8.0 (Connector/J)
