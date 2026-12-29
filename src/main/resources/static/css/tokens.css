@@ -1,0 +1,100 @@
+/* Design tokens: the only place where colours, sizes and timings are defined. */
+@font-face {
+    font-family: "Inter";
+    src: url("../vendor/inter-4.1/inter-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-024F, U+0259, U+02BB-02DC, U+0300-0304, U+0308, U+0329, U+1E00-1EFF, U+2000-209F, U+20A0-20CF, U+2100-214F, U+2190-2199, U+2212, U+2215, U+2260-2265, U+FEFF, U+FFFD;
+}
+/* Greek, Cyrillic and other scripts: only downloaded when a page contains them. */
+@font-face {
+    font-family: "Inter";
+    src: url("../vendor/inter-4.1/InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0250-0258, U+025A-02BA, U+0305-0307, U+0309-0328, U+032A-1DFF, U+1F00-1FFF;
+}
+
+:root {
+    /* Colour */
+    --forest: #234b36;
+    --forest-deep: #1a3a29;
+    --green: #315b42;
+    --sage: #a3b59a;
+    --mint: #e1ebe1;
+    --white: #ffffff;
+    --warm: #fafaf6;
+    --grey: #f5f5f7;
+    --charcoal: #1d1d1f;
+    --brown: #806a50;
+    --amber: #f2b84b;
+    --red: #a63d2f;
+    --red-deep: #8a3024;
+    --red-soft: #f8e9e6;
+
+    --ink: var(--charcoal);
+    --ink-2: #6e6e73;          /* secondary text: 4.7:1 on Light Grey, 5.1:1 on white */
+    --ink-on-mint: #55605a;    /* secondary text on Soft Mint */
+    --line: #e3e3e8;           /* hairlines between rows */
+    --control: #86868b;        /* borders of inputs: 3.6:1 on white */
+    --glass: rgba(255, 255, 255, 0.8);
+    --glass-dark: rgba(29, 29, 31, 0.62);
+    --blur: saturate(1.8) blur(20px);
+    --page: var(--warm);
+    --surface: var(--white);
+
+    /* Type */
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Sinhala", sans-serif;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 0.9375rem;
+    --text-lg: 1.0625rem;
+    --title-sm: 1.0625rem;
+    --title-md: 1.25rem;
+    --title-lg: 1.625rem;
+
+    /* Space (4px base) */
+    --s1: 0.25rem;
+    --s2: 0.5rem;
+    --s3: 0.75rem;
+    --s4: 1rem;
+    --s5: 1.25rem;
+    --s6: 1.5rem;
+    --s8: 2rem;
+    --s10: 2.5rem;
+    --s12: 3rem;
+    --s16: 4rem;
+    --s24: 6rem;
+
+    --hover: #f1f1f4;          /* a row or a quiet button under the pointer */
+    --edge: #d2d2d7;           /* outline of secondary buttons */
+
+    /* Shape and depth: a panel has a fine edge, only things that float have a shadow */
+    --rim: 0 0 0 1px rgba(29, 29, 31, 0.05), 0 1px 2px rgba(29, 29, 31, 0.04);
+    --r-control: 12px;
+    --r-panel: 20px;
+    --r-stage: 28px;
+    --r-pill: 999px;
+    --float: 0 0 0 0.5px rgba(29, 29, 31, 0.1), 0 2px 6px rgba(29, 29, 31, 0.06), 0 16px 44px rgba(29, 29, 31, 0.16);
+    --focus: 0 0 0 2px var(--white), 0 0 0 4px var(--green);
+
+    /* Motion */
+    --t-control: 200ms;
+    --t-panel: 380ms;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Layout */
+    --nav-h: 52px;
+    --gutter: clamp(1rem, 4vw, 3rem);
+    --app-width: 82rem;
+    --public-width: 78rem;
+    --control-h: 40px;
+}
+@media (pointer: coarse) { :root { --control-h: 44px; } }
+@media (prefers-reduced-motion: reduce) { :root { --t-control: 0ms; --t-panel: 0ms; } }
+
+/* Phones and tablets: the bar and the cards are nearly solid. Blur is costly on weak graphics chips, and text
+   on a small card reads better without a picture moving behind it. */
+@media (max-width: 999.98px) { :root { --blur: none; --glass: rgba(250, 250, 252, 0.95); --glass-dark: rgba(29, 40, 33, 0.92); } }

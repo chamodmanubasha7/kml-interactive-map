@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Create account: KML MAP</title>
+    <meta name="description" content="Create a free account to upload KML files.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/account.css">
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/account/auth.js" type="module"></script>
+</head>
+<body class="page-account" data-page="register">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest">
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="account-main" tabindex="-1">
+    <div class="account-form">
+        <h1>Create account</h1>
+        <p class="muted">Upload KML files and measure your land. Only you can see your files.</p>
+        <div class="auth-alert" id="auth-alert" hidden></div>
+        <form id="register-form" novalidate>
+            <div class="field"><label class="form-label" for="fullName">Full name</label><input class="form-control form-control-lg" type="text" id="fullName" name="fullName" autocomplete="name" aria-describedby="fullName-error" required maxlength="100"><div class="invalid-feedback" id="fullName-error" data-for="fullName"></div></div>
+            <div class="field"><label class="form-label" for="email">Email address</label><input class="form-control form-control-lg" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error email-help" required maxlength="254" inputmode="email" spellcheck="false" autocapitalize="none"><div class="invalid-feedback" id="email-error" data-for="email"></div><div class="form-text" id="email-help">We send a link to this address to confirm it.</div></div>
+            <div class="field"><label class="form-label" for="password">Password</label><div class="pw-field"><input class="form-control form-control-lg" type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-error" required maxlength="200" spellcheck="false" autocapitalize="none"><button type="button" class="icon-btn pw-toggle" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div><div class="invalid-feedback" id="password-error" data-for="password"></div></div>
+            <div class="pw-help"><div class="pw-meter" data-score="0"><span class="pw-meter-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pw-meter-label" role="status"></span></div><ul class="pw-rules" aria-label="Password rules"></ul></div>
+            <div class="field"><label class="form-label" for="confirmPassword">Repeat password</label><div class="pw-field"><input class="form-control form-control-lg" type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" aria-describedby="confirmPassword-error" required maxlength="200" spellcheck="false" autocapitalize="none"><button type="button" class="icon-btn pw-toggle" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div><div class="invalid-feedback" id="confirmPassword-error" data-for="confirmPassword"></div></div>
+            <div class="form-check field"><input class="form-check-input" type="checkbox" id="acceptTerms" name="acceptTerms" required aria-describedby="acceptTerms-error"><label class="form-check-label" for="acceptTerms">I accept the <a href="terms.html" target="_blank" rel="noopener">terms of use</a></label><div class="invalid-feedback" id="acceptTerms-error" data-for="acceptTerms"></div></div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Create account</button>
+        </form>
+        <p class="account-foot">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+    <figure class="account-photo"><img src="images/places/skagit.webp" width="900" height="1170" alt="Skagit Valley, Washington, seen from the air" fetchpriority="high"><figcaption><strong>Skagit Valley</strong><span>Washington</span><span>48.420, -122.400</span></figcaption></figure>
+</main>
+<footer class="site-footer is-slim">
+    <div class="wrap"><p>Measurements are calculated from map data and do not replace a licensed survey. <a href="terms.html">Terms and privacy</a></p></div>
+</footer>
+</body>
+</html>

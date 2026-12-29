@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Log in: KML MAP</title>
+    <meta name="description" content="Log in to your land records.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/account.css">
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/account/auth.js" type="module"></script>
+</head>
+<body class="page-account" data-page="login">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest">
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="account-main" tabindex="-1">
+    <div class="account-form">
+        <h1>Log in</h1>
+        <p class="muted">Open your maps, files and land records.</p>
+        <div class="auth-alert" id="auth-alert" hidden></div>
+        <form id="login-form" novalidate>
+            <div class="field"><label class="form-label" for="email">Email address</label><input class="form-control form-control-lg" type="email" id="email" name="email" autocomplete="username" aria-describedby="email-error" required maxlength="254" inputmode="email" spellcheck="false" autocapitalize="none"><div class="invalid-feedback" id="email-error" data-for="email"></div></div>
+            <div class="field"><label class="form-label" for="password">Password</label><div class="pw-field"><input class="form-control form-control-lg" type="password" id="password" name="password" autocomplete="current-password" aria-describedby="password-error" required maxlength="200" spellcheck="false" autocapitalize="none"><button type="button" class="icon-btn pw-toggle" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div><div class="invalid-feedback" id="password-error" data-for="password"></div></div>
+            <div class="account-row"><div class="form-check"><input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe"><label class="form-check-label" for="rememberMe">Keep me logged in for 14 days</label></div><a href="forgot-password.html">Forgot password?</a></div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Log in</button>
+        </form>
+        <p class="account-foot">No account yet? <a href="register.html">Create account</a></p>
+    </div>
+    <figure class="account-photo"><img src="images/places/glacier.webp" width="900" height="1170" alt="Glacier National Park, Montana, seen from the air" fetchpriority="high"><figcaption><strong>Glacier National Park</strong><span>Montana</span><span>48.760, -113.730</span></figcaption></figure>
+</main>
+<footer class="site-footer is-slim">
+    <div class="wrap"><p>Measurements are calculated from map data and do not replace a licensed survey. <a href="terms.html">Terms and privacy</a></p></div>
+</footer>
+</body>
+</html>

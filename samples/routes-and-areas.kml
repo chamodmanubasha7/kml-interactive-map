@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+  <Document>
+    <name>Routes and Areas</name>
+    <Style id="route"><LineStyle><color>ff0a71e8</color><width>4</width></LineStyle></Style>
+    <Style id="zone"><LineStyle><color>ff9c27b0</color><width>2</width></LineStyle><PolyStyle><color>559c27b0</color></PolyStyle></Style>
+    <Folder>
+      <name>Routes</name>
+      <Placemark>
+        <name>Colombo to Kandy (A1)</name>
+        <description>Approximate highway route.</description>
+        <styleUrl>#route</styleUrl>
+        <LineString><tessellate>1</tessellate><coordinates>
+          79.8612,6.9271,0 79.9000,6.9600,0 79.9800,7.0000,0 80.0700,7.0900,0 80.2000,7.1500,0 80.3500,7.2200,0 80.4800,7.2600,0 80.6350,7.2906,0
+        </coordinates></LineString>
+      </Placemark>
+      <Placemark>
+        <name>Thames walk (GPS track)</name>
+        <styleUrl>#route</styleUrl>
+        <gx:Track>
+          <when>2026-05-01T09:00:00Z</when><when>2026-05-01T09:20:00Z</when><when>2026-05-01T09:40:00Z</when><when>2026-05-01T10:00:00Z</when>
+          <gx:coord>-0.1246 51.5007 5</gx:coord><gx:coord>-0.1195 51.5033 5</gx:coord><gx:coord>-0.1080 51.5080 5</gx:coord><gx:coord>-0.0877 51.5079 5</gx:coord>
+        </gx:Track>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Boundaries</name>
+      <Placemark>
+        <name>Galle Fort</name>
+        <description>Fortified old town with an inner courtyard (polygon with a hole).</description>
+        <styleUrl>#zone</styleUrl>
+        <Polygon>
+          <outerBoundaryIs><LinearRing><coordinates>80.2140,6.0300,0 80.2210,6.0290,0 80.2230,6.0240,0 80.2170,6.0220,0 80.2130,6.0260,0 80.2140,6.0300,0</coordinates></LinearRing></outerBoundaryIs>
+          <innerBoundaryIs><LinearRing><coordinates>80.2170,6.0270,0 80.2190,6.0270,0 80.2190,6.0255,0 80.2170,6.0255,0 80.2170,6.0270,0</coordinates></LinearRing></innerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Harbour zone with beacon</name>
+        <description>MultiGeometry: an area plus a point.</description>
+        <styleUrl>#zone</styleUrl>
+        <MultiGeometry>
+          <Polygon><outerBoundaryIs><LinearRing><coordinates>79.8400,6.9500,0 79.8550,6.9500,0 79.8550,6.9380,0 79.8400,6.9380,0 79.8400,6.9500,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+          <Point><coordinates>79.8475,6.9440,0</coordinates></Point>
+        </MultiGeometry>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

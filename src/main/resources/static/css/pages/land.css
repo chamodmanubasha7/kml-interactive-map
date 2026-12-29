@@ -1,0 +1,100 @@
+/* Land analysis: one land record in detail. */
+
+.back-link { display: inline-flex; align-items: center; gap: var(--s1); margin-bottom: var(--s1); font-size: var(--text-sm); text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.back-link .bi { font-size: 0.75rem; }
+.land-title { flex: 1 1 20rem; min-width: 0; }
+.land-title:focus-visible, #land-name:focus { outline: none; }
+.land-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); align-items: start; gap: var(--s6); margin-bottom: var(--s12); }
+.land-map { position: sticky; top: calc(var(--nav-h) + var(--s4)); order: 2; height: calc(100vh - var(--nav-h) - 2 * var(--s4)); min-height: 20rem; max-height: 52rem; overflow: hidden; border-radius: var(--r-stage); background: #2d352f; }
+.land-map > #map { width: 100%; height: 100%; }
+.land-map.is-pseudo-fullscreen { position: fixed; z-index: 1045; inset: 0; height: auto; max-height: none; border-radius: 0; }
+.land-map:fullscreen { max-height: none; }
+.land-map .app-coordinates { display: none; }
+.land-map .leaflet-container .leaflet-control-attribution, .land-map .leaflet-control-attribution.leaflet-control { max-width: min(22rem, 100vw - 9rem); }
+.land-main .tabs { margin-inline: -0.25rem; padding: var(--s2) 0.25rem; }
+@media (min-width: 900px) { .land-main .tabs { position: sticky; z-index: 6; top: var(--nav-h); background: linear-gradient(var(--page) 85%, rgba(245, 245, 247, 0)); } }
+@media (min-width: 900px) { .land-main .is-pills { gap: 0; } .is-pills .tab { padding-inline: 0.72rem; font-size: 0.8125rem; } }
+@media (min-width: 900px) and (max-width: 1399.98px) { .is-pills .tab { padding-inline: 0.55rem; } }
+.figures { display: grid; gap: var(--s2); padding-bottom: var(--s4); }
+.figure-main { display: flex; align-items: center; justify-content: space-between; gap: var(--s5); min-height: 9.5rem; padding: var(--s5) var(--s6); border-radius: var(--r-panel); background: var(--forest); color: var(--white); }
+.figure-shape svg { display: block; max-width: 100%; overflow: visible; fill: rgba(255, 255, 255, 0.14); stroke: var(--white); stroke-width: 2; stroke-linejoin: round; }
+.figure-shape path { vector-effect: non-scaling-stroke; }
+.figure-main span { display: block; font-size: clamp(2.5rem, 1.4rem + 2.6vw, 3.75rem); font-weight: 680; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.figure-main small { display: block; margin-top: var(--s2); color: var(--mint); font-size: 1.0625rem; }
+.figures .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.figures .tiles > div { background: var(--surface); box-shadow: var(--rim); }
+#land-notes:not(:empty) { margin-bottom: var(--s5); }
+.land-panel { padding-top: var(--s5); }
+.land-panel:focus-visible { outline-offset: 6px; }
+.land-panel h2 { margin: var(--s8) 0 var(--s3); font-size: var(--title-md); letter-spacing: -0.025em; }
+.land-panel h2:first-child { margin-top: 0; }
+.land-panel h2 .source { margin-left: var(--s2); letter-spacing: 0; }
+.land-panel p { color: var(--ink-2); font-size: var(--text-sm); }
+.land-panel .table .n { font-variant-numeric: tabular-nums; }
+.land-panel .panel { overflow: hidden; }
+.land-panel .panel > .facts, .land-panel .panel > .measures { padding: var(--s1) var(--s5); }
+.absent { color: var(--ink-2); font-weight: 450; }
+.points-scroll { max-height: 32rem; }
+.points-table .icon-btn { width: 30px; height: 30px; font-size: 0.875rem; }
+@media (pointer: coarse) { .points-table .icon-btn { width: 44px; height: 44px; } }
+.points-table td { height: 38px; }
+.pair { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s3); }
+.pair .form-control { width: 6.5rem; }
+.pair-result { margin-top: var(--s3); font-weight: 600; }
+.land-panel .pair-result { color: var(--ink); font-size: var(--text-md); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); }
+.category { border-top: 1px solid var(--line); }
+.category:first-child { border-top: 0; }
+.category summary { display: flex; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s4); cursor: pointer; list-style: none; }
+.category summary::-webkit-details-marker { display: none; }
+.category summary:focus-visible { outline-offset: -2px; }
+.category summary:hover { background: var(--grey); }
+.category summary .bi { color: var(--ink-2); font-size: 0.75rem; transition: transform var(--t-control) var(--ease); }
+.category[open] summary .bi { transform: rotate(90deg); }
+.category .form-check-input { flex: none; margin: 0; }
+.category-swatch { flex: none; width: 14px; height: 4px; border-radius: 2px; }
+.category-label { flex: 1; font-size: var(--text-md); font-weight: 550; }
+.category-nearest { color: var(--ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.feature-list { margin: 0; padding: 0 var(--s4) var(--s3) 3.1rem; list-style: none; }
+.feature-list button { display: flex; justify-content: space-between; gap: var(--s4); width: 100%; min-height: 36px; padding: var(--s1) var(--s2); border: 0; border-radius: var(--r-control); background: none; color: var(--ink); font-size: var(--text-sm); text-align: left; }
+.feature-list button:hover { background: var(--hover); }
+.feature-list button span:last-child { flex: none; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.versions { margin: 0; padding: 0; list-style: none; }
+.version .parcel-thumb { border-radius: 12px; }
+.version { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2) var(--s5); padding: var(--s4) var(--s5); border-top: 1px solid var(--line); }
+.version:first-child { border-top: 0; }
+.version.is-shown { background: var(--mint); }
+.version h2 { font-size: var(--text-md); }
+.land-panel .version p { margin: 0; }
+.version-area { color: var(--ink); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.version-actions { display: flex; flex-wrap: wrap; gap: 0 var(--s4); margin-top: var(--s1); font-size: var(--text-sm); }
+.version-detail { grid-column: 1 / -1; padding-top: var(--s2); }
+
+@media (max-width: 1279.98px) { .figures .tiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 899.98px) {
+    .land-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+    .land-map { position: relative; z-index: 5; top: 0; order: 0; height: 42vh; min-height: 15rem; }
+    /* Sections that point at the map keep it in view while their list scrolls. */
+    .land-grid:is([data-section="boundary"], [data-section="surroundings"], [data-section="history"]) .land-map { position: sticky; top: calc(var(--nav-h) + var(--s2)); height: 36vh; min-height: 12rem; }
+    .page-actions { width: 100%; }
+}
+@media (max-width: 599.98px) {
+    .figure-main { padding: var(--s5); } .figure-shape { width: 30%; } .figure-shape svg { margin-left: auto; height: auto; }
+    .land-head .page-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .land-head .page-actions .btn { width: 100%; }
+    .land-head .page-actions > :first-child { grid-column: 1 / -1; }
+    .land-map .app-imagery-chip, .land-map .leaflet-control-scale, .land-map [data-tool="locate"] { display: none; }
+    .land-map .leaflet-container .leaflet-control-attribution { max-width: 75vw; }
+    .table.points-table > * > tr > :is(th, td) { padding: 0 0.25rem; font-size: var(--text-xs); }
+    .table.points-table > * > tr > :first-child { width: 2.75rem; padding-left: 0.75rem; }
+    .points-table th { height: 44px; }
+}
+@media (max-width: 599.98px), (max-height: 499.98px) {
+    .land-map .app-imagery-chip, .land-map .leaflet-control-scale { display: none; }
+    /* A short map has no room for a column of buttons under the map type. */
+    .land-map .leaflet-bottom.leaflet-right { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; width: 100%; }
+    .land-map .leaflet-bottom.leaflet-right .map-buttons { flex-direction: row; }
+    .land-map .leaflet-bottom.leaflet-right .map-buttons .icon-btn + .icon-btn { border-top: 0; border-left: 1px solid var(--line); }
+}
+@media (max-width: 379.98px) { .table.points-table > * > tr > :is(th, td) { padding-inline: 0.1rem; } }

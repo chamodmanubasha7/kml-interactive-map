@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Field inspection: KML MAP</title>
+    <meta name="description" content="Record what you see on the land, also without a connection.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+    <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/map.css">
+    <link rel="stylesheet" href="css/pages/platform.css">
+    <link rel="stylesheet" href="css/pages/field.css">
+    <script src="vendor/leaflet-1.9.4/leaflet.js" defer></script>
+    <script src="vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js" defer></script>
+    <script src="vendor/togeojson-7.1.4/togeojson.umd.js" defer></script>
+    <script src="vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/pages/field.js" type="module"></script>
+</head>
+<body class="is-app" data-page="field" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest" hidden>
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="wrap field-page" tabindex="-1">
+    <header class="page-head"><div><h1 class="page-title">Field inspection</h1><p class="page-lead">Write down what you see on the land, with photographs and positions.</p></div></header>
+    <div id="state" class="field-state" role="status"></div>
+    <section class="panel" id="waiting" aria-labelledby="waiting-title" hidden>
+        <div class="panel-head"><h2 class="panel-title" id="waiting-title">Kept on this device</h2><button type="button" class="btn btn-secondary btn-sm" id="send-all">Send now</button></div>
+        <div class="panel-body"><ul class="waiting-list" id="waiting-list"></ul></div>
+    </section>
+    <form class="field-form" id="form" novalidate hidden>
+        <div class="panel form-stack" id="fields"></div>
+        <div class="field-side">
+            <div class="mini-map field-map" id="field-map" role="application" aria-label="Map of the land"></div>
+            <section class="panel field-notes" aria-labelledby="obs-title">
+                <h2 class="panel-title" id="obs-title">Observations</h2>
+                <ol class="obs-list" id="observations"></ol>
+                <button type="button" class="btn btn-secondary" id="add-observation"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add an observation</button>
+            </section>
+            <section class="panel field-notes" aria-labelledby="photos-title">
+                <h2 class="panel-title" id="photos-title">Photographs</h2>
+                <div class="photo-grid" id="photos"></div>
+                <div class="button-row"><label class="btn btn-secondary" id="camera-label"><i class="bi bi-camera" aria-hidden="true"></i>Take a photo<input type="file" id="camera" accept="image/jpeg,image/png" capture="environment" class="visually-hidden"></label>
+                    <label class="btn btn-secondary"><i class="bi bi-images" aria-hidden="true"></i>Choose photos<input type="file" id="gallery" accept="image/jpeg,image/png" multiple class="visually-hidden"></label></div>
+            </section>
+        </div>
+        <div class="field-save"><button type="submit" class="btn btn-primary btn-lg" id="save">Save inspection</button><p>These are field observations, not survey measurements.</p></div>
+    </form>
+    <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+    <div class="toast-area" id="toast-area"></div>
+</main>
+<footer class="site-footer is-slim">
+    <div class="wrap"><p>Measurements are calculated from map data and do not replace a licensed survey. <a href="terms.html">Terms and privacy</a></p></div>
+</footer>
+</body>
+</html>

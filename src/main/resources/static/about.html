@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>About: KML MAP</title>
+    <meta name="description" content="What KML MAP does, how it measures land, and where its maps come from.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/public.css">
+    <script src="js/core/site.js" type="module"></script>
+</head>
+<body class="has-hero" data-page="about">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav-bar">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest">
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" tabindex="-1">
+    <header class="article-hero"><span data-nav-marker></span>
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="images/terrain/valley-3d-line-tall.webp"><img src="images/terrain/valley-3d-line.webp" alt="The Palouse River valley in Washington, drawn from elevation data, with the boundary of one parcel" fetchpriority="high"></picture>
+        <div class="wrap article">
+            <h1>See your land the way the file describes it</h1>
+            <p class="lead">KML MAP opens KML and other geographical files, draws them over satellite and street maps, and measures every parcel in them.</p>
+        </div>
+    </header>
+    <div class="wrap article article-body">
+<section><h2>What you can do</h2><div><ul><li>Upload KML, KMZ, GeoJSON, GPX, CSV, Shapefile (ZIP) or GeoPackage files and see their locations, routes and parcels on the map.</li><li>Read the area, perimeter, centre and boundary points of each parcel.</li><li>Move, add or delete boundary points. Every saved change is a new version, and earlier ones can be restored.</li><li>Split, merge, buffer and compare shapes, and find neighbouring parcels, overlaps and gaps in your files.</li><li>Look up roads, heights, slope and protected areas around a parcel, each with its source and limits.</li><li>Lay a scanned survey plan over the map and compare satellite pictures from different years.</li><li>Record inspections in the field, also without a connection.</li><li>Share lands in a project, with roles and approval of boundary changes.</li><li>Download a PDF report, a CSV file of the boundary, GeoJSON, or the KML file.</li></ul></div></section>    </div>
+    <figure class="article-break"><img src="images/land/parcel-1400.webp" srcset="images/land/parcel-800.webp 800w, images/land/parcel-1400.webp 1400w, images/land/parcel-2200.webp 2200w" sizes="100vw" width="2200" height="1700" loading="lazy" decoding="async" alt="A field beside a wooded river, seen from straight above"></figure>
+    <div class="wrap article article-body">
+<section><h2>How land is measured</h2><div><p>Areas and lengths are calculated on the WGS 84 ellipsoid, the model of the Earth that GPS uses, along the shortest line between two points. Holes in a parcel are subtracted. Slope is not included.</p><p>One hectare is 10,000 m². One acre is 4,046.8564 m², or 160 perches.</p><p><strong>The results come from map data. They do not replace a licensed survey</strong> and do not show who owns land.</p></div></section><section><h2>Where each value comes from</h2><div><dl class="sources"><div><dt>From KML</dt><dd>Copied from your file, such as names, descriptions and coordinates.</dd></div><div><dt>Calculated</dt><dd>Worked out from the coordinates.</dd></div><div><dt>OpenStreetMap</dt><dd>Mapped by volunteers. “None mapped” does not mean that nothing is there.</dd></div><div><dt>Entered by you</dt><dd>Details you typed. They are not checked against any register.</dd></div></dl></div></section><section><h2>Your files</h2><div><p>The file you upload is stored as it is and never changed. Only your account can see it. Files must be .kml; a .kmz file has to be unzipped first.</p><p>When you look up the surroundings of a parcel, the area around it is sent to a public OpenStreetMap server. The file itself is not.</p></div></section><section><h2>Maps and pictures</h2><div><p>Street map and surroundings: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>, Open Database License. Satellite imagery: Esri, Vantor, Earthstar Geographics and the GIS User Community. The imagery is not live; the map shows the date it was taken where Esri provides it.</p><p>Aerial photographs on this site: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener noreferrer">U.S. Geological Survey, The National Map</a>, public domain. The valley is that of the Palouse River in Washington, United States. The contour lines are 10 metres apart and come from the elevation data of the same survey. In the three-dimensional views of the valley, heights are drawn 2.4 times larger than they are, so that gentle slopes can be seen.</p><p>Built with Leaflet, Bootstrap and Bootstrap Icons, Leaflet-Geoman, Leaflet.markercluster, toGeoJSON, GeographicLib, GSAP and the Inter typeface.</p></div></section>    </div>
+</main>
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-top">
+            <div class="footer-about"><a class="nav-logo" href="./">KML MAP</a>
+                <p>See the land in your KML files, measure it, and keep every version of its boundary.</p></div>
+            <div class="footer-col"><h2>Explore</h2><ul>
+                <li><a href="map.html">Map Viewer</a></li><li><a href="land.html">Land Analysis</a></li><li><a href="intel.html">Land intelligence</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></div>
+            <div class="footer-col"><h2>Your data</h2><ul>
+                <li><a href="files.html">KML Files</a></li><li><a href="profile.html">Profile</a></li><li><a href="settings.html">Settings</a></li></ul></div>
+            <div class="footer-col"><h2>KML MAP</h2><ul>
+                <li><a href="./">Home</a></li><li><a href="about.html">About</a></li><li><a href="terms.html">Terms and privacy</a></li></ul></div>
+        </div>
+        <div class="footer-end">
+            <p>Measurements are calculated from map data and do not replace a licensed survey. Maps:
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>.
+                Satellite imagery: <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a> and its imagery partners.
+                Aerial photographs and contour lines: U.S. Geological Survey, The National Map (public domain).</p>
+            <p>© 2026 KML Interactive Map</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

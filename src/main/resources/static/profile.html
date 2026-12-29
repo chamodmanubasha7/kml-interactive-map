@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Profile: KML MAP</title>
+    <meta name="description" content="Your name, contact details and picture.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/account.css">
+    <script src="vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/account/profile.js" type="module"></script>
+</head>
+<body class="is-app" data-page="profile" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest" hidden>
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" tabindex="-1">
+    <div class="wrap">
+        <div class="page-head"><div><h1 class="page-title">Profile</h1><p class="page-sub">Your name, email address and picture.</p></div></div>
+        <div class="auth-alert" id="auth-alert" hidden></div>
+        <div class="split-page is-profile">
+        <section class="panel identity" id="profile-card" aria-labelledby="profile-name">
+            <div class="identity-cover" aria-hidden="true"></div>
+            <div class="avatar avatar-xl" id="profile-avatar"></div>
+            <h2 id="profile-name"></h2><p class="muted" id="profile-email"></p>
+            <div class="who-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="picture-choose">Change picture</button>
+                <button type="button" class="btn btn-quiet btn-sm" id="picture-remove" hidden>Remove</button>
+                <input type="file" id="picture-input" accept="image/png,image/jpeg" hidden>
+                <p class="form-text">PNG or JPEG, up to 5 MB.</p>
+            </div>
+            <dl class="facts">
+                <div><dt>Email address</dt><dd id="fact-verified"></dd></div>
+                <div><dt>Account type</dt><dd id="fact-role"></dd></div>
+                <div><dt>Account status</dt><dd id="fact-status"></dd></div>
+                <div><dt>Member since</dt><dd id="fact-created"></dd></div>
+                <div><dt>Last login</dt><dd id="fact-login"></dd></div>
+            </dl>
+        </section>
+        <div class="split-main">
+        <section class="panel settings-panel" aria-labelledby="p-edit">
+            <h2 class="panel-title" id="p-edit">Name and email</h2>
+            <p class="muted">A new email address is used only after you open the link we send to it.</p>
+            <div class="notice is-warning" id="pending-email" hidden><p>Waiting for you to confirm <strong id="pending-email-address"></strong>. Open the link we sent to it.</p><button type="button" class="link-btn" id="pending-cancel">Cancel this change</button></div>
+            <form id="profile-form" novalidate>
+                <div class="field"><label class="form-label" for="fullName">Full name</label><input class="form-control form-control-lg" type="text" id="fullName" name="fullName" autocomplete="name" aria-describedby="fullName-error" required maxlength="100"><div class="invalid-feedback" id="fullName-error" data-for="fullName"></div></div>
+                <div class="field"><label class="form-label" for="email">Email address</label><input class="form-control form-control-lg" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required maxlength="254" inputmode="email" spellcheck="false" autocapitalize="none"><div class="invalid-feedback" id="email-error" data-for="email"></div></div>
+                <div id="email-password-group" hidden><div class="field"><label class="form-label" for="currentPassword">Current password</label><div class="pw-field"><input class="form-control form-control-lg" type="password" id="currentPassword" name="currentPassword" autocomplete="current-password" aria-describedby="currentPassword-error currentPassword-help" maxlength="200" spellcheck="false" autocapitalize="none"><button type="button" class="icon-btn pw-toggle" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div><div class="invalid-feedback" id="currentPassword-error" data-for="currentPassword"></div><div class="form-text" id="currentPassword-help">Needed to change the email address.</div></div></div>
+                <button type="submit" class="btn btn-primary">Save profile</button>
+            </form>
+        </section>
+        <nav class="panel go-list" aria-label="Account">
+            <a href="settings.html#s-password"><i class="bi bi-key" aria-hidden="true"></i><span><strong>Password</strong><small>Choose a new one</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+            <a href="settings.html#s-devices"><i class="bi bi-laptop" aria-hidden="true"></i><span><strong>Other devices</strong><small>Log out everywhere else</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+            <a href="files.html"><i class="bi bi-folder2" aria-hidden="true"></i><span><strong>KML files</strong><small>Upload, download or delete</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+        </div>
+        </div>
+    </div>
+    <div id="toast-area" class="toast-area"></div>
+</main>
+<footer class="site-footer is-slim">
+    <div class="wrap"><p>Measurements are calculated from map data and do not replace a licensed survey. <a href="terms.html">Terms and privacy</a></p></div>
+</footer>
+</body>
+</html>

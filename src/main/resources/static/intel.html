@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Land intelligence: KML MAP</title>
+    <meta name="description" content="Neighbours, roads, terrain, nature, plans, inspections and history of a land.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+    <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/map.css">
+    <link rel="stylesheet" href="css/pages/platform.css">
+    <link rel="stylesheet" href="css/pages/intel.css">
+    <script src="vendor/leaflet-1.9.4/leaflet.js" defer></script>
+    <script src="vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js" defer></script>
+    <script src="vendor/togeojson-7.1.4/togeojson.umd.js" defer></script>
+    <script src="vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/pages/intel.js" type="module"></script>
+</head>
+<body class="is-app page-viewer" data-page="intel" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest" hidden>
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="viewer intel" tabindex="-1">
+    <h1 class="visually-hidden">Land intelligence</h1>
+    <div id="map" class="viewer-map" role="application" aria-label="Map of the land. Use the arrow keys to move and plus or minus to zoom."></div>
+
+    <div class="viewer-bar" id="viewer-bar">
+        <button type="button" class="icon-btn bar-float" id="panel-open" aria-label="Show the panel" hidden><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button>
+        <div class="bar-end">
+            <div id="style-slot"></div>
+            <div class="bar-float" id="fullscreen-slot"></div>
+        </div>
+    </div>
+
+    <aside class="viewer-side is-left intel-side" id="side" aria-label="Land intelligence">
+        <button type="button" class="sheet-handle" id="side-handle" aria-expanded="false" aria-label="Open the panel"></button>
+        <header class="intel-head">
+            <div class="intel-name">
+                <label class="visually-hidden" for="land-select">Land</label>
+                <select class="form-select" id="land-select"></select>
+                <p class="sel-sub" id="land-sub"></p>
+            </div>
+            <button type="button" class="icon-btn" id="bookmark" aria-pressed="false" aria-label="Bookmark this land" hidden><i class="bi bi-bookmark" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn side-collapse" id="panel-close" aria-label="Hide this panel"><i class="bi bi-chevron-double-left" aria-hidden="true"></i></button>
+        </header>
+        <div class="intel-body">
+            <div class="intel-rail" id="rail" role="tablist" aria-label="Tools"></div>
+            <section class="side-scroll intel-tool" id="tool" role="tabpanel" tabindex="0"></section>
+        </div>
+    </aside>
+
+    <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+    <div class="toast-area" id="toast-area"></div>
+</main>
+</body>
+</html>

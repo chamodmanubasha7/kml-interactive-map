@@ -1,0 +1,30 @@
+/* About and Terms. */
+.article { padding-block: clamp(3rem, 2rem + 4vw, 6rem); }
+.article h1 { max-width: 14ch; font-size: clamp(2.75rem, 1.4rem + 5vw, 5.5rem); font-weight: 680; letter-spacing: -0.05em; line-height: 1; text-wrap: balance; }
+.article .lead { max-width: 36rem; margin: var(--s5) 0 0; color: var(--ink-2); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 400; line-height: 1.4; letter-spacing: -0.015em; }
+/* The opening of About: the valley in three dimensions. The page name stands in the sky above it. */
+.article-hero { position: relative; isolation: isolate; min-height: min(100svh, 62rem); overflow: hidden; background: #2a3a45; color: var(--white); }
+.article-hero img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.article-hero::after { content: ""; position: absolute; z-index: -1; inset: 0 0 35%; background: linear-gradient(rgba(15, 24, 30, 0.6), rgba(15, 24, 30, 0.35) 60%, rgba(15, 24, 30, 0)); }
+.article-hero [data-nav-marker] { position: absolute; top: 0; width: 1px; height: 48px; }
+.article-hero .article { padding-block: clamp(8rem, 18vh, 12rem) 3rem; }
+.article-hero h1 { max-width: 18ch; font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5rem); }
+.article-hero .lead { color: #f5f5f7; }
+@media (prefers-reduced-motion: no-preference) { .article-hero img { animation: settle 2.4s var(--ease) backwards; transform-origin: 50% 100%; } }
+@keyframes settle { from { transform: scale(1.08); } }
+@media (max-aspect-ratio: 1/1) { .article-hero img { object-position: 50% 0; } .article-hero::after { background: linear-gradient(rgba(15, 24, 30, 0.7), rgba(15, 24, 30, 0.55) 60%, rgba(15, 24, 30, 0)); } }
+.article-break { height: clamp(20rem, 72vh, 46rem); margin: 0; overflow: hidden; background: var(--charcoal); }
+.article-break img { width: 100%; height: 100%; object-fit: cover; }
+.article-open { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+.is-terms { padding-top: 0; }
+.is-terms section:first-child { border-top: 1px solid var(--line); }
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s6) var(--s8); margin: 0; }
+.article-body section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: var(--s4) var(--s12); padding-block: clamp(2.5rem, 6vh, 4.5rem); border-top: 1px solid var(--line); }
+.article-body section:first-child { border-top: 0; }
+.article-body h2 { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem); font-weight: 660; letter-spacing: -0.035em; line-height: 1.12; text-wrap: balance; }
+.article-body section > div { max-width: 42rem; font-size: 1.0625rem; line-height: 1.6; }
+.article-body section > div > :last-child { margin-bottom: 0; }
+.article-body li { margin-bottom: var(--s2); }
+.article-body dt { font-weight: 650; }
+.article-body dd { margin: 0; }
+@media (max-width: 767.98px) { .article-body section { grid-template-columns: minmax(0, 1fr); } }

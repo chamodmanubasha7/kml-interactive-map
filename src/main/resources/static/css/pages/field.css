@@ -1,0 +1,13 @@
+/* Field inspection: one column on a phone, large targets */
+.field-page { padding-bottom: var(--s16); } .field-state { display: grid; gap: var(--s2); margin-bottom: var(--s4); } .field-state:empty { display: none; } .field-state .notice + .notice { margin: 0; }
+#waiting { margin-bottom: var(--s4); }
+.waiting-list { margin: 0; padding: 0; list-style: none; } .waiting-list li { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); } .waiting-list li:first-child { border-top: 0; } .waiting-list li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .waiting-list small { display: block; color: var(--ink-2); } .waiting-list .is-problem { color: var(--red); font-weight: 550; }
+.field-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--s4); } .field-form[hidden] { display: none; }
+.field-form > .panel { padding: var(--s5); } .field-side { display: grid; gap: var(--s4); min-width: 0; } .field-map { height: 17rem; }
+.field-notes { display: grid; justify-items: start; gap: var(--s4); padding: var(--s5); } .field-notes > :is(ol, .photo-grid) { width: 100%; } .field-notes > :empty { display: none; }
+.obs-list { display: grid; gap: var(--s4); margin: 0; padding-left: 1.4rem; } .obs-list li::marker { font-weight: 650; } .obs-list .button-row { margin-top: var(--s2); } .obs-list small { flex: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; } .obs-list .icon-btn { margin-left: auto; }
+.photo { position: relative; } .photo .icon-btn { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 50%; background: var(--glass-dark); color: var(--white); }
+.field-notes label.btn { cursor: pointer; } label.btn:focus-within { box-shadow: var(--focus); }
+.field-save { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); } .field-save p { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+@media (min-width: 900px) and (pointer: fine) { #camera-label { display: none; } }
+@media (max-width: 899.98px) { .field-form { grid-template-columns: minmax(0, 1fr); } .field-map { height: 15rem; } .field-save .btn { width: 100%; } .field-page .segments { display: flex; } .field-page .segment { flex: 1; padding: 0 var(--s2); } }

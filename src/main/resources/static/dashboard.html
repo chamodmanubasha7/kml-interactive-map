@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Dashboard: KML MAP</title>
+    <meta name="description" content="Your land records, files and recent changes.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+    <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/map.css">
+    <link rel="stylesheet" href="css/pages/app.css">
+    <link rel="stylesheet" href="css/pages/platform.css">
+    <script src="vendor/leaflet-1.9.4/leaflet.js" defer></script>
+    <script src="vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js" defer></script>
+    <script src="vendor/togeojson-7.1.4/togeojson.umd.js" defer></script>
+    <script src="vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/pages/dashboard.js" type="module"></script>
+</head>
+<body class="is-app" data-page="dashboard" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest" hidden>
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+    <header class="page-head is-large">
+        <div><h1 class="page-title" id="greeting">Dashboard</h1><p class="page-lead" id="greeting-lead">Your files, land records and latest changes.</p></div>
+        <div class="page-actions"><button type="button" class="btn btn-primary" id="upload-button"><i class="bi bi-upload" aria-hidden="true"></i>Upload KML</button></div>
+    </header>
+    <div id="page-error" class="notice is-error mb-4" role="alert" hidden></div>
+    <div class="panel mb-4" id="upload-panel" hidden><div class="panel-body pt-3"><ul class="uploads" id="uploads" aria-label="Uploads" hidden></ul></div></div>
+
+    <section id="welcome" hidden aria-labelledby="welcome-title">
+        <div class="panel empty mb-5">
+            <svg class="empty-outline" viewBox="0 0 96 64" aria-hidden="true"><path d="M10 14 46 6l38 12-6 26-34 14-28-10z"/><circle cx="10" cy="14" r="3.5"/><circle cx="46" cy="6" r="3.5"/><circle cx="84" cy="18" r="3.5"/><circle cx="78" cy="44" r="3.5"/><circle cx="44" cy="58" r="3.5"/><circle cx="16" cy="48" r="3.5"/></svg>
+            <h2 id="welcome-title">Upload your first KML file</h2>
+            <p>A KML file holds the shape and position of places, such as a land boundary exported from Google Earth or a GIS.</p>
+            <button type="button" class="btn btn-primary" id="welcome-upload"><i class="bi bi-upload" aria-hidden="true"></i>Choose KML files</button>
+            <p class="small" id="upload-hint">You can also drop files anywhere on this page.</p>
+        </div>
+    </section>
+
+    <div id="content">
+        <section class="stage" aria-label="All your land records">
+            <div class="mini-map" id="overview-map" role="application" aria-label="Map of all your land records"></div>
+            <dl class="totals" id="summary">
+                <div class="is-main"><dt>Total area</dt><dd id="sum-area"><span class="skeleton late"></span></dd></div>
+                <div><dt>KML files</dt><dd id="sum-files"><span class="skeleton late"></span></dd></div>
+                <div><dt>Land records</dt><dd id="sum-lands"><span class="skeleton late"></span></dd></div>
+                <div><dt>Polygons</dt><dd id="sum-polygons"><span class="skeleton late"></span></dd></div>
+                <div><dt>Locations</dt><dd id="sum-points"><span class="skeleton late"></span></dd></div>
+                <div><dt>Routes</dt><dd id="sum-lines"><span class="skeleton late"></span></dd></div>
+            </dl>
+        </section>
+
+        <nav class="actions" aria-label="Quick actions">
+            <a href="map.html"><i class="bi bi-map" aria-hidden="true"></i><strong>Open Map Viewer</strong><span>Every file on one map</span></a>
+            <a href="files.html"><i class="bi bi-folder2" aria-hidden="true"></i><strong>Manage KML files</strong><span>Upload, download or delete</span></a>
+            <a href="land.html#all"><i class="bi bi-rulers" aria-hidden="true"></i><strong>Measure your land</strong><span>Area, boundary and surroundings</span></a>
+            <a href="land.html#all" id="edit-latest"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i><strong>Edit a boundary</strong><span>Move, add or remove its points</span></a>
+            <a href="intel.html"><i class="bi bi-compass" aria-hidden="true"></i><strong>Land intelligence</strong><span>Neighbours, roads, terrain, nature</span></a>
+            <a href="portfolio.html"><i class="bi bi-collection" aria-hidden="true"></i><strong>Portfolio</strong><span>Search, compare and export lands</span></a>
+            <a href="field.html"><i class="bi bi-clipboard-check" aria-hidden="true"></i><strong>Field inspection</strong><span>Notes and photos, also offline</span></a>
+            <a href="compare.html"><i class="bi bi-layout-split" aria-hidden="true"></i><strong>Compare pictures</strong><span>Earlier satellite releases</span></a>
+        </nav>
+
+        <section class="spotlight panel" id="spotlight" aria-labelledby="spotlight-name" hidden>
+            <a class="spotlight-photo" id="spotlight-photo" tabindex="-1" aria-hidden="true"></a>
+            <div class="spotlight-text">
+                <p class="muted" id="spotlight-why"></p>
+                <h2 id="spotlight-name"></h2>
+                <p class="spotlight-area" id="spotlight-area"></p>
+                <dl class="measures" id="spotlight-facts"></dl>
+                <div class="spotlight-actions"><a class="btn btn-primary" id="spotlight-open">Full analysis</a><a class="btn btn-secondary" id="spotlight-map">Open on map</a></div>
+            </div>
+        </section>
+
+        <section class="to-scale panel" aria-labelledby="scale-title">
+            <div class="panel-head"><h2 class="panel-title" id="scale-title">Your land, to scale</h2><a href="land.html#all" class="small">See all</a></div>
+            <ol id="scale-row"></ol>
+            <p class="scale-bar" id="scale-bar" hidden></p>
+            <p class="side-note" id="ranked-empty" hidden>None of your files contains a polygon, so there is no land to compare.</p>
+        </section>
+
+        <div class="dash-columns">
+            <section class="panel" aria-labelledby="activity-title">
+                <div class="panel-head"><h2 class="panel-title" id="activity-title">Recent activity</h2></div>
+                <div class="panel-body"><ol class="timeline" id="activity"></ol><p class="muted small mb-0" id="activity-message" hidden></p></div>
+            </section>
+            <div class="dash-side">
+                <section class="panel" aria-labelledby="uploads-title">
+                    <div class="panel-head"><h2 class="panel-title" id="uploads-title">Recent uploads</h2><a href="files.html" class="small">See all</a></div>
+                    <div class="panel-body"><ul class="resume" id="recent-uploads"><li class="skeleton late"></li><li class="skeleton late"></li><li class="skeleton late"></li></ul></div>
+                </section>
+                <section class="panel" id="resume-panel" aria-labelledby="resume-title">
+                    <div class="panel-head"><h2 class="panel-title" id="resume-title">Recently edited</h2></div>
+                    <div class="panel-body"><ul class="resume" id="resume"></ul><p class="muted small mb-0" id="resume-empty" hidden>Land records you edit appear here, ready to open on the map.</p></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="file-input" accept=".kml,application/vnd.google-earth.kml+xml" multiple hidden>
+    <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+    <div class="drop-overlay" id="drop-overlay" hidden>Drop files to upload them</div>
+    <div class="toast-area" id="toast-area"></div>
+</main>
+<footer class="site-footer is-slim">
+    <div class="wrap"><p>Measurements are calculated from map data and do not replace a licensed survey. <a href="terms.html">Terms and privacy</a></p></div>
+</footer>
+</body>
+</html>

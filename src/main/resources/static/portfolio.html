@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Portfolio: KML MAP</title>
+    <meta name="description" content="All your lands: totals, search, filters, issues and exports.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+    <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/map.css">
+    <link rel="stylesheet" href="css/pages/platform.css">
+    <link rel="stylesheet" href="css/pages/portfolio.css">
+    <script src="vendor/leaflet-1.9.4/leaflet.js" defer></script>
+    <script src="vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js" defer></script>
+    <script src="vendor/togeojson-7.1.4/togeojson.umd.js" defer></script>
+    <script src="vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/pages/portfolio.js" type="module"></script>
+</head>
+<body class="is-app" data-page="portfolio" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest" hidden>
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+    <header class="page-head is-large">
+        <div><h1 class="page-title">Portfolio</h1><p class="page-lead" id="lead">All lands you own or work on.</p></div>
+        <div class="page-actions"><a class="btn btn-secondary" href="projects.html">Projects</a><button type="button" class="btn btn-secondary" id="issues-button">Check for overlaps</button></div>
+    </header>
+    <div id="page-error" hidden></div>
+    <div id="approvals"></div>
+    <dl class="figure-strip panel" id="totals" aria-label="Totals"></dl>
+
+    <section class="panel mt-4" id="issues" aria-labelledby="issues-title" hidden>
+        <div class="panel-head"><h2 class="panel-title" id="issues-title" tabindex="-1">Boundary check</h2><button type="button" class="icon-btn" id="issues-close" aria-label="Close the boundary check"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+        <div class="panel-body" id="issues-body"></div>
+    </section>
+
+    <section class="portfolio-lands" aria-labelledby="lands-title">
+        <header class="lands-head"><h2 class="page-title" id="lands-title">Lands</h2><p id="lands-count" role="status"></p></header>
+        <form class="filters" id="filters" aria-label="Filter lands">
+            <div class="search-field"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control" name="q" placeholder="Name, reference, place or file" aria-label="Search lands" autocomplete="off"></div>
+            <select class="form-select" name="category" aria-label="Category"><option value="">Every category</option></select>
+            <select class="form-select" name="status" aria-label="Status"><option value="">Every status</option></select>
+            <select class="form-select" name="sort" aria-label="Sort by"><option value="modified">Changed last</option><option value="name">Name</option><option value="area_desc">Largest</option><option value="area">Smallest</option><option value="uploaded">Uploaded last</option><option value="inspected">Inspected last</option><option value="inspection_due">Longest without inspection</option></select>
+            <details class="more-filters"><summary class="btn btn-secondary">More filters</summary>
+                <div class="more-body">
+                    <label>Size from, acres<input type="number" class="form-control form-control-sm" name="minAcres" min="0" step="any"></label>
+                    <label>Size to, acres<input type="number" class="form-control form-control-sm" name="maxAcres" min="0" step="any"></label>
+                    <label>Belongs to<select class="form-select form-select-sm" name="owner"><option value="">Anyone</option><option value="own">Me</option><option value="shared">Someone else</option></select></label>
+                    <label>Inspection<select class="form-select form-select-sm" name="inspected"><option value="">Any</option><option value="never">Never inspected</option><option value="30">Not in the last 30 days</option><option value="90">Not in the last 90 days</option><option value="365">Not in the last year</option></select></label>
+                    <label>Changed<select class="form-select form-select-sm" name="modifiedDays"><option value="">Any time</option><option value="7">In the last 7 days</option><option value="30">In the last 30 days</option><option value="365">In the last year</option></select></label>
+                    <label>Project<select class="form-select form-select-sm" name="project"><option value="">Any</option></select></label>
+                </div>
+            </details>
+        </form>
+        <div class="quick" role="group" aria-label="Quick filters">
+            <button type="button" class="chip" data-flag="bookmarked" aria-pressed="false"><i class="bi bi-bookmark" aria-hidden="true"></i>Bookmarked</button>
+            <button type="button" class="chip" data-flag="edited" aria-pressed="false">Boundary edited</button>
+            <button type="button" class="chip" data-flag="warnings" aria-pressed="false">With warnings</button>
+            <button type="button" class="chip" data-flag="pending" aria-pressed="false">Waiting for approval</button>
+            <button type="button" class="chip" id="in-view" aria-pressed="false"><i class="bi bi-map" aria-hidden="true"></i>Only on this map</button>
+            <button type="button" class="link-btn" id="reset" hidden>Clear filters</button>
+            <span class="quick-end"><select class="form-select form-select-sm" id="searches" aria-label="Saved searches"></select><button type="button" class="btn btn-secondary btn-sm" id="save-search">Save search</button><button type="button" class="icon-btn is-danger" id="delete-search" aria-label="Delete the chosen saved search" hidden><i class="bi bi-trash" aria-hidden="true"></i></button></span>
+        </div>
+        <div class="lands-grid">
+            <div class="panel lands-list">
+                <div class="bulk" id="bulk" hidden><strong id="bulk-count" role="status"></strong><button type="button" class="btn btn-primary btn-sm" id="bulk-export">Export</button><button type="button" class="btn btn-secondary btn-sm" id="bulk-project">Add to project</button><button type="button" class="link-btn" id="bulk-clear">Choose none</button></div>
+                <div id="lands"></div>
+                <nav class="pager" id="pager" aria-label="Pages" hidden><button type="button" class="btn btn-secondary btn-sm" id="previous">Previous</button><span id="page-of"></span><button type="button" class="btn btn-secondary btn-sm" id="next">Next</button></nav>
+            </div>
+            <div class="mini-map lands-map" id="lands-map" role="application" aria-label="Map of the lands in the list"></div>
+        </div>
+    </section>
+
+    <div class="chart-grid">
+        <section class="panel" aria-labelledby="months-title"><div class="panel-head"><h2 class="panel-title" id="months-title">The last 12 months</h2></div><div class="panel-body" id="months"></div></section>
+        <section class="panel" aria-labelledby="sizes-title"><div class="panel-head"><h2 class="panel-title" id="sizes-title">Lands by size</h2></div><div class="panel-body" id="sizes"></div></section>
+        <section class="panel" aria-labelledby="categories-title"><div class="panel-head"><h2 class="panel-title" id="categories-title">Area by category</h2></div><div class="panel-body" id="categories"></div></section>
+        <section class="panel" aria-labelledby="activity-title"><div class="panel-head"><h2 class="panel-title" id="activity-title">Latest activity</h2></div><div class="panel-body"><ol class="feed" id="activity"></ol></div></section>
+    </div>
+    <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+    <div class="toast-area" id="toast-area"></div>
+</main>
+<footer class="site-footer is-slim">
+    <div class="wrap"><p>Measurements are calculated from map data and do not replace a licensed survey. <a href="terms.html">Terms and privacy</a></p></div>
+</footer>
+</body>
+</html>

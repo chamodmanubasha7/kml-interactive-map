@@ -1,0 +1,140 @@
+# KML Interactive Map: Spring Boot application + MySQL 8.0 + Mailpit (local test inbox)
+#
+#   docker compose up -d --build    build and start (http://localhost:8090)
+#   docker compose ps               status of the containers
+#   http://localhost:8025           the test inbox: every email the application sends
+#   docker compose logs -f app      follow the application log
+#   docker compose down             stop (all data is kept in the volumes)
+#   (never add -v to "down": it deletes the database and the uploaded files)
+#
+# Settings and passwords come from the .env file next to this file
+# (copy .env.example to .env and fill it in before the first start).
+
+name: kml-interactive-map
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-kml_map}
+      MYSQL_USER: ${DB_USERNAME:-kml_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set. Copy .env.example to .env and set the passwords.}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD is not set. Copy .env.example to .env and set the passwords.}
+      TZ: UTC
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    ports:
+      # Only reachable from this computer (MySQL Workbench: 127.0.0.1, port 3309).
+      - "127.0.0.1:${DB_HOST_PORT:-3309}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # Succeeds once MySQL accepts TCP connections (no password needed).
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    # Give MySQL time to close its files cleanly on stop/restart.
+    stop_grace_period: 60s
+    restart: unless-stopped
+
+  app:
+    build: .
+    image: kml-interactive-map-app
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-kml_map}
+      DB_USERNAME: ${DB_USERNAME:-kml_app}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set. Copy .env.example to .env and set the passwords.}
+      APP_STORAGE_DIR: /app/data/uploads
+      KML_MAX_FILE_SIZE: ${KML_MAX_FILE_SIZE:-50MB}
+      KML_MAX_PLACEMARKS: ${KML_MAX_PLACEMARKS:-100000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+      # Satellite imagery: esri (default, no key), maptiler (MAPTILER_API_KEY) or custom.
+      IMAGERY_PROVIDER: ${IMAGERY_PROVIDER:-auto}
+      ESRI_API_KEY: ${ESRI_API_KEY:-}
+      MAPTILER_API_KEY: ${MAPTILER_API_KEY:-}
+      SATELLITE_TILE_URL: ${SATELLITE_TILE_URL:-}
+      SATELLITE_ATTRIBUTION: ${SATELLITE_ATTRIBUTION:-}
+      SATELLITE_MAX_ZOOM: ${SATELLITE_MAX_ZOOM:-19}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-true}
+      # false = never contact the OpenStreetMap (Overpass) servers for "Surrounding area".
+      SURROUNDINGS_ENABLED: ${SURROUNDINGS_ENABLED:-true}
+      # Accounts: the address used in email links, administrators, cookies over HTTPS only.
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8090}
+      APP_ADMIN_EMAILS: ${APP_ADMIN_EMAILS:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SESSION_TIMEOUT: ${SESSION_TIMEOUT:-30m}
+      PROFILE_PICTURE_DIR: /app/data/profile-pictures
+      # Survey plans, photographs, documents and source files of imports.
+      DOCUMENT_DIR: /app/data/documents
+      # Outside data services and the optional assistant (see .env.example).
+      # Names without a value are passed on only when .env sets them; otherwise
+      # the defaults in application.properties apply. Empty = switched off.
+      ENVIRONMENT_ENABLED:
+      ELEVATION_TILE_URL:
+      PROTECTED_AREAS_URL:
+      LAND_COVER_URL:
+      FLOOD_WMS_URL:
+      FLOOD_WMS_LAYER:
+      FLOOD_NAME:
+      FLOOD_ATTRIBUTION:
+      SURFACE_WATER_TILE_URL:
+      WETLANDS_URL:
+      WAYBACK_CONFIG_URL:
+      EXTRA_LAYER_NAME:
+      EXTRA_LAYER_WMS_URL:
+      EXTRA_LAYER_WMS_LAYERS:
+      EXTRA_LAYER_ATTRIBUTION:
+      REPORT_SATELLITE_URL:
+      REPORT_SATELLITE_ATTRIBUTION:
+      ASSISTANT_API_KEY:
+      ASSISTANT_MODEL:
+      ASSISTANT_QUESTIONS_PER_HOUR:
+      # Email: by default the local Mailpit inbox below. For real delivery set
+      # MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM and
+      # MAIL_SECURITY in .env (see .env.example).
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@kml-map.local}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-KML Interactive Map}
+      MAIL_SECURITY: ${MAIL_SECURITY:-none}
+      # Emails per hour for one address / from one IP address.
+      MAIL_LIMIT_PER_ADDRESS: ${MAIL_LIMIT_PER_ADDRESS:-5}
+      MAIL_LIMIT_PER_IP: ${MAIL_LIMIT_PER_IP:-30}
+    volumes:
+      # The original uploaded KML files (the database holds their descriptions).
+      - kml-uploads:/app/data/uploads
+      # Profile pictures (256 x 256 PNG made from the uploaded image).
+      - profile-pictures:/app/data/profile-pictures
+      # Survey plans, photographs, documents and source files of imports.
+      - land-documents:/app/data/documents
+    ports:
+      # 127.0.0.1 = only this computer. Set APP_BIND=0.0.0.0 in .env to open
+      # the site to other devices on your network (e.g. to test on a phone).
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8090}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  # Local test inbox: catches every email the application sends (nothing
+  # leaves this computer). Web inbox: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.21
+    environment:
+      MP_MAX_MESSAGES: 500
+      TZ: UTC
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  kml-uploads:
+  profile-pictures:
+  land-documents:

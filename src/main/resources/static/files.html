@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>KML Files: KML MAP</title>
+    <meta name="description" content="Upload, find, download and delete your KML files.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/app.css">
+    <link rel="stylesheet" href="css/pages/platform.css">
+    <script src="vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/pages/files.js" type="module"></script>
+</head>
+<body class="is-app" data-page="files" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest" hidden>
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+    <section class="intake" id="drop-zone" aria-labelledby="intake-title">
+        <div class="intake-text">
+            <h1 id="intake-title">Bring Your Geography to Life.</h1>
+            <p>Upload your KML files and explore your geographical data.</p>
+        </div>
+        <div class="intake-drop">
+            <svg viewBox="0 0 96 64" aria-hidden="true"><path pathLength="1" d="M10 14 46 6l38 12-6 26-34 14-28-10z"/><g><circle cx="10" cy="14" r="3"/><circle cx="46" cy="6" r="3"/><circle cx="84" cy="18" r="3"/><circle cx="78" cy="44" r="3"/><circle cx="44" cy="58" r="3"/><circle cx="16" cy="48" r="3"/></g></svg>
+            <strong class="for-mouse">Drop files here</strong>
+            <button type="button" class="btn btn-light" id="upload-button"><i class="bi bi-upload" aria-hidden="true"></i>Choose files</button>
+            <span id="upload-hint">.kml files</span>
+        </div>
+    </section>
+    <ul class="uploads panel" id="uploads" aria-label="Uploads" hidden></ul>
+
+    <header class="page-head files-head">
+        <h2 class="page-title">Your KML files</h2>
+        <div class="page-actions"><a class="btn btn-secondary" href="map.html">Open Map Viewer</a></div>
+    </header>
+
+    <div class="tools" id="tools" hidden>
+        <div class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" class="form-control" id="filter-text" placeholder="Search files" aria-label="Search files by name" autocomplete="off">
+        </div>
+        <select class="form-select" id="filter-kind" aria-label="Show files with">
+            <option value="">All files</option>
+            <option value="polygons">With polygons</option>
+            <option value="routes">With routes</option>
+            <option value="locations">With locations</option>
+            <option value="shown">Shown on the map</option>
+            <option value="hidden">Hidden</option>
+        </select>
+        <select class="form-select" id="sort" aria-label="Sort by">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name, A to Z</option>
+            <option value="largest">Largest first</option>
+        </select>
+        <span class="tools-count" id="tools-count" role="status"></span>
+    </div>
+    <div id="page-error" class="notice is-error mt-4" role="alert" hidden></div>
+
+    <div class="panel rows-panel mt-3" id="files-panel">
+        <table class="table file-table" id="files-table" role="table" aria-label="KML files" hidden>
+            <thead role="rowgroup"><tr role="row">
+                <th scope="col" role="columnheader"><span class="visually-hidden">Preview</span></th><th scope="col" role="columnheader">File</th>
+                <th scope="col" role="columnheader">Uploaded</th><th scope="col" role="columnheader" class="n">Size</th>
+                <th scope="col" role="columnheader">On the map</th><th scope="col" role="columnheader"><span class="visually-hidden">Actions</span></th>
+            </tr></thead>
+            <tbody id="files-body" role="rowgroup"></tbody>
+        </table>
+        <div id="files-loading" class="p-4 late" role="status" aria-label="Loading your files">
+            <span class="skeleton mb-3" style="height:54px"></span><span class="skeleton mb-3" style="height:54px"></span><span class="skeleton" style="height:54px"></span>
+        </div>
+        <div id="files-empty" class="empty" hidden></div>
+    </div>
+
+    <input type="file" id="file-input" accept=".kml,application/vnd.google-earth.kml+xml" multiple hidden>
+    <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+    <div class="drop-overlay" id="drop-overlay" hidden>Drop files to upload them</div>
+    <div class="toast-area" id="toast-area"></div>
+    <div class="modal fade" id="delete-dialog" tabindex="-1" aria-labelledby="delete-title" aria-describedby="delete-text" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h2 class="modal-title" id="delete-title">Delete this file?</h2></div>
+                <div class="modal-body" id="delete-text"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="delete-cancel">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="delete-confirm">Delete file</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="site-footer is-slim">
+    <div class="wrap"><p>Measurements are calculated from map data and do not replace a licensed survey. <a href="terms.html">Terms and privacy</a></p></div>
+</footer>
+</body>
+</html>

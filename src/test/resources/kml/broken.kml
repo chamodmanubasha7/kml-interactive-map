@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test file: not well-formed XML (the closing </Placemark> tag is missing). -->
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <Placemark>
+      <name>Sigiriya</name>
+      <Point><coordinates>80.7597806,7.9569581,0</coordinates></Point>
+  </Document>
+</kml>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>World Landmarks</name>
+    <description>Sample file: famous landmarks grouped by category (folders).</description>
+    <Style id="landmark"><IconStyle><color>ff2a73e8</color></IconStyle></Style>
+    <Style id="museum"><IconStyle><color>ff3c45e8</color></IconStyle></Style>
+    <Folder>
+      <name>Landmarks</name>
+      <Placemark>
+        <name>Eiffel Tower</name>
+        <description><![CDATA[<p>Wrought-iron lattice tower on the Champ de Mars, Paris.</p><p><a href="https://en.wikipedia.org/wiki/Eiffel_Tower">Wikipedia</a></p>]]></description>
+        <styleUrl>#landmark</styleUrl>
+        <ExtendedData><Data name="Height"><value>330 m</value></Data><Data name="Opened"><value>1889</value></Data></ExtendedData>
+        <Point><coordinates>2.2944813,48.8583701,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Statue of Liberty</name>
+        <description>Neoclassical sculpture on Liberty Island, New York Harbor.</description>
+        <styleUrl>#landmark</styleUrl>
+        <ExtendedData><Data name="Height"><value>93 m</value></Data><Data name="Opened"><value>1886</value></Data></ExtendedData>
+        <Point><coordinates>-74.0445004,40.6892494,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sigiriya</name>
+        <description>Ancient rock fortress in the Matale District of Sri Lanka.</description>
+        <styleUrl>#landmark</styleUrl>
+        <Point><coordinates>80.7597806,7.9569581,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Taj Mahal</name>
+        <description>Ivory-white marble mausoleum in Agra, India.</description>
+        <styleUrl>#landmark</styleUrl>
+        <Point><coordinates>78.0421552,27.1751448,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Sydney Opera House</name>
+        <styleUrl>#landmark</styleUrl>
+        <Point><coordinates>151.2152967,-33.8567844,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Museums</name>
+      <Placemark>
+        <name>Louvre Museum</name>
+        <description>The world's most-visited art museum.</description>
+        <styleUrl>#museum</styleUrl>
+        <Point><coordinates>2.337644,48.8606111,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>British Museum</name>
+        <styleUrl>#museum</styleUrl>
+        <Point><coordinates>-0.1269566,51.5194133,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>The Metropolitan Museum of Art</name>
+        <styleUrl>#museum</styleUrl>
+        <Point><coordinates>-73.9629278,40.7794366,0</coordinates></Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Parks</name>
+      <Placemark>
+        <name>Central Park</name>
+        <description>Urban park in Manhattan.</description>
+        <Style><LineStyle><color>ff0f9d58</color><width>2</width></LineStyle><PolyStyle><color>660f9d58</color></PolyStyle></Style>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>
+          -73.9812,40.7681,0 -73.9581,40.8006,0 -73.9495,40.7969,0 -73.9730,40.7644,0 -73.9812,40.7681,0
+        </coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Hyde Park</name>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>
+          -0.1870,51.5110,0 -0.1590,51.5130,0 -0.1550,51.5050,0 -0.1750,51.5020,0 -0.1870,51.5070,0 -0.1870,51.5110,0
+        </coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

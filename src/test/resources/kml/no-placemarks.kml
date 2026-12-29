@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test file: valid KML without any placemark. -->
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Empty document</name>
+  </Document>
+</kml>

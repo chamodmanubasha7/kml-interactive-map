@@ -1,0 +1,25 @@
+/* Compare: two maps of one place */
+.compare { display: flex; flex: 1; flex-direction: column; min-height: 0; background: var(--page); }
+.compare:fullscreen { width: 100vw; height: 100vh; }
+.compare-bar { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4); background: var(--surface); } .compare-bar .form-select { width: auto; min-width: 0; max-width: 24rem; } .compare-bar .segments { margin-inline: auto; }
+.compare-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--charcoal); isolation: isolate; }
+.compare-map { position: absolute; z-index: 0; inset: 0; } .compare-stage[data-mode="split"] .compare-map { right: calc(50% + 1.5px); } .compare-stage[data-mode="split"] #map-b { right: 0; left: calc(50% + 1.5px); }
+#map-b { z-index: 1; }
+.compare-handle { position: absolute; z-index: 5; top: 0; bottom: 0; width: 48px; margin-left: -24px; cursor: ew-resize; touch-action: none; } .compare-handle[hidden] { display: none; }
+.compare-handle::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 3px; margin-left: -1.5px; background: var(--white); box-shadow: 0 0 6px rgba(0, 0, 0, 0.45); }
+.compare-handle span { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--white); color: var(--ink); font-size: 1.25rem; box-shadow: var(--float); translate: -50% -50%; transition: scale var(--t-control) var(--ease); }
+.compare-handle:hover span { scale: 1.06; } .compare-handle:focus-visible { outline: 0; } .compare-handle:focus-visible span { box-shadow: var(--focus); }
+.compare-tag { position: absolute; z-index: 4; top: var(--s3); margin: 0; padding: var(--s2) var(--s3); border-radius: var(--r-control); background: var(--glass-dark); color: var(--white); font-size: var(--text-sm); line-height: 1.35; pointer-events: none; -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); } .compare-tag strong, .compare-tag span { display: block; } .compare-tag span { font-size: var(--text-xs); } .compare-tag:empty { display: none; }
+.is-a.compare-tag { left: var(--s3); } .is-b.compare-tag { right: 4.5rem; } .compare-zoom { position: absolute; z-index: 6; top: var(--s3); right: var(--s3); }
+.compare-controls { display: grid; gap: var(--s3); padding: var(--s3) var(--s4) var(--s4); background: var(--surface); }
+.compare-sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); } .compare-sides > section { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: end; gap: var(--s2) var(--s3); min-width: 0; }
+.compare-sides .field { min-width: 0; } .compare-sides .is-time { grid-column: 1 / -1; } .compare-sides .form-label { margin-bottom: var(--s1); } .field[hidden], #fade-row[hidden] { display: none; }
+.compare-note { max-width: none; margin: 0; color: var(--ink-2); font-size: var(--text-xs); } #fade-row label { font-size: var(--text-sm); font-weight: 600; }
+.compare .toast-area { position: absolute; z-index: 10; right: var(--s3); bottom: 2.5rem; }
+@media (max-width: 767.98px) {
+    .compare-bar { flex-wrap: wrap; gap: var(--s2); padding: var(--s2) var(--s3); } .compare-bar .form-select { flex: 1 1 40%; order: 0; } .compare-bar .segments { order: 3; width: 100%; margin: 0; } .compare-bar .segment { flex: 1; padding: 0 var(--s2); }
+    .compare-stage[data-mode="split"] #map-a { right: 0; bottom: calc(50% + 1.5px); } .compare-stage[data-mode="split"] #map-b { top: calc(50% + 1.5px); left: 0; } .compare-stage[data-mode="split"] .is-b { top: calc(50% + var(--s3)); right: auto; left: var(--s3); }
+    .compare-stage { min-height: 40vh; } .compare-controls { max-height: 34vh; overflow-y: auto; } .compare-sides { gap: var(--s4); } .compare-sides > section { grid-template-columns: minmax(0, 1fr); } .compare-tag { max-width: 40%; } .is-b.compare-tag { right: 4rem; }
+}
+.compare-credits { display: flex; flex-wrap: wrap; gap: 0 var(--s6); color: var(--ink-2); font-size: var(--text-xs); } .compare-credits .leaflet-control-attribution { display: inline; float: none; clear: none; padding: 0; background: none; color: inherit; font: inherit; } .compare-credits a { color: inherit; }
+@media (pointer: coarse) { .compare .form-range { height: 44px; } #land-select { min-height: 44px; } }

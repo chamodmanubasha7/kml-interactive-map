@@ -1,0 +1,25 @@
+# Build output
+target/
+
+# Local secrets: never commit real passwords
+.env
+
+# Uploaded files when running without Docker
+data/
+
+# IDE files
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Runtime files of editor extensions (they contain local paths)
+.github/modernize/
+
+# Database backups
+*-backup.sql
+*-backup/

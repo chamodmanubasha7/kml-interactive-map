@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Sample land polygons</name>
+    <description>Invented shapes in Colombo for trying out the land analysis. They are not real properties.</description>
+    <Placemark>
+      <name>Sample irregular land</name>
+      <description>A concave shape with ten corners.</description>
+      <ExtendedData>
+        <Data name="property_name"><value>Example Garden</value></Data>
+        <Data name="note"><value>Invented test data, not a real property</value></Data>
+      </ExtendedData>
+      <Polygon>
+        <altitudeMode>clampToGround</altitudeMode>
+        <outerBoundaryIs><LinearRing><coordinates>
+          79.8601,6.9120,5 79.8612,6.9118,5 79.8621,6.9123,6 79.8617,6.9130,6 79.8625,6.9137,7
+          79.8616,6.9142,7 79.8611,6.9134,6 79.8606,6.9141,6 79.8598,6.9136,5 79.8603,6.9128,5
+          79.8601,6.9120,5
+        </coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>Sample land with two holes</name>
+      <Polygon>
+        <outerBoundaryIs><LinearRing><coordinates>
+          79.8640,6.9100 79.8665,6.9102 79.8668,6.9125 79.8641,6.9122 79.8640,6.9100
+        </coordinates></LinearRing></outerBoundaryIs>
+        <innerBoundaryIs><LinearRing><coordinates>
+          79.8645,6.9105 79.8650,6.9105 79.8650,6.9110 79.8645,6.9110 79.8645,6.9105
+        </coordinates></LinearRing></innerBoundaryIs>
+        <innerBoundaryIs><LinearRing><coordinates>
+          79.8655,6.9112 79.8661,6.9113 79.8658,6.9119 79.8655,6.9112
+        </coordinates></LinearRing></innerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>නියැදි ඉඩම (two separate parts)</name>
+      <MultiGeometry>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>
+          79.8560,6.9150 79.8570,6.9150 79.8570,6.9158 79.8560,6.9158 79.8560,6.9150
+        </coordinates></LinearRing></outerBoundaryIs></Polygon>
+        <Polygon><outerBoundaryIs><LinearRing><coordinates>
+          79.8575,6.9150 79.8583,6.9152 79.8579,6.9160 79.8575,6.9150
+        </coordinates></LinearRing></outerBoundaryIs></Polygon>
+      </MultiGeometry>
+    </Placemark>
+  </Document>
+</kml>

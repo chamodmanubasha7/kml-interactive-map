@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test file: an XML external entity (XXE) attack that tries to read a server file. Must be refused. -->
+<!DOCTYPE kml [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <Placemark>
+      <name>&xxe;</name>
+      <Point><coordinates>80.7597806,7.9569581,0</coordinates></Point>
+    </Placemark>
+  </Document>
+</kml>

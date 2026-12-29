@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Edit land: KML MAP</title>
+    <meta name="description" content="Edit the boundary and details of a land record.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+    <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css">
+    <link rel="stylesheet" href="vendor/leaflet-geoman-2.20.9/leaflet-geoman.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/map.css">
+    <link rel="stylesheet" href="css/pages/edit.css">
+    <script src="vendor/leaflet-1.9.4/leaflet.js" defer></script>
+    <script src="vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js" defer></script>
+    <script src="vendor/togeojson-7.1.4/togeojson.umd.js" defer></script>
+    <script src="vendor/leaflet-geoman-2.20.9/leaflet-geoman.min.js" defer></script>
+    <script src="vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/pages/land-edit.js" type="module"></script>
+</head>
+<body class="is-app page-viewer" data-page="land" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest" hidden>
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="viewer editor" tabindex="-1">
+    <div class="edit-bar" id="edit-bar">
+        <a class="icon-btn" id="edit-back" href="land.html" aria-label="Back to the land record"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+        <h1 class="edit-title"><span id="edit-mode-label">Edit</span> <span id="edit-title">land record</span></h1>
+        <div class="edit-tools" id="edit-tools" role="toolbar" aria-label="Boundary tools" hidden>
+            <button type="button" class="btn btn-quiet btn-sm" id="tb-add"><i class="bi bi-plus-circle" aria-hidden="true"></i><span>Add point</span></button>
+            <button type="button" class="btn btn-quiet btn-sm" id="tb-delete"><i class="bi bi-dash-circle" aria-hidden="true"></i><span>Delete point</span></button>
+            <button type="button" class="btn btn-quiet btn-sm" id="tb-undo"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Undo</span></button>
+            <button type="button" class="btn btn-quiet btn-sm" id="tb-redo"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Redo</span></button>
+            <button type="button" class="btn btn-quiet btn-sm" id="tb-reset"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span>Reset</span></button>
+        </div>
+        <div class="edit-main">
+            <button type="button" class="btn btn-secondary btn-sm" id="tb-cancel" hidden>Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm" id="tb-save" hidden disabled>Save<span class="long"> changes</span></button>
+            <button type="button" class="btn btn-primary btn-sm" id="tb-edit" hidden>Edit boundary</button>
+        </div>
+    </div>
+    <div class="edit-stage" id="edit-stage">
+        <div id="map" class="viewer-map" role="application" aria-label="Map with the land boundary. The boundary points can also be chosen and changed in the panel."></div>
+        <div class="viewer-bar" id="viewer-bar"><div class="bar-end"><div id="style-slot"></div><div class="bar-float" id="fullscreen-slot"></div></div></div>
+        <aside class="viewer-side is-right" id="edit-panel" aria-label="Boundary and land details">
+            <button type="button" class="sheet-handle" id="edit-handle" aria-expanded="false" aria-label="Open the panel"></button>
+            <div class="side-tabs">
+                <div class="tabs is-switch" role="tablist" aria-label="Edit">
+                    <button type="button" class="tab" role="tab" id="tab-boundary" aria-controls="pane-boundary" aria-selected="true">Boundary</button>
+                    <button type="button" class="tab" role="tab" id="tab-details" aria-controls="pane-details" aria-selected="false" tabindex="-1">Land details</button>
+                </div>
+            </div>
+            <section class="side-pane" id="pane-boundary" role="tabpanel" aria-labelledby="tab-boundary">
+                <div class="side-scroll">
+                    <div class="edit-area"><div class="sel-area" id="live-area"></div><p id="live-area-diff"></p></div>
+                    <div class="edit-live">
+                        <dl class="measures" id="live-measures"></dl>
+                        <details class="edit-more"><summary>More measurements</summary><dl class="measures" id="more-measures"></dl></details>
+                        <div id="edit-check" class="edit-check" role="status"></div>
+                        <p class="notice" id="edit-too-large" hidden></p>
+                    </div>
+                    <div class="edit-points">
+                        <div class="edit-points-head">
+                            <h2 id="points-title">Boundary points</h2>
+                            <select class="form-select form-select-sm" id="ring-select" aria-label="Part of the boundary" hidden></select>
+                        </div>
+                        <p class="side-note" id="point-hint"></p>
+                        <ol class="point-list" id="points-list" aria-labelledby="points-title"></ol>
+                        <button type="button" class="btn btn-quiet btn-sm" id="points-more" hidden>Show more points</button>
+                    </div>
+                    <p class="sel-note side-pad">Calculated from map data. This does not replace a licensed survey.</p>
+                </div>
+            </section>
+            <section class="side-pane" id="pane-details" role="tabpanel" aria-labelledby="tab-details" hidden>
+                <form id="details-form" class="side-scroll edit-form" novalidate>
+                    <p class="muted" id="kml-origin"></p>
+                    <div><label class="form-label" for="f-name">Name</label><input class="form-control" id="f-name" maxlength="255" autocomplete="off"></div>
+                    <div><label class="form-label" for="f-reference">Your reference</label><input class="form-control" id="f-reference" maxlength="100" autocomplete="off" aria-describedby="f-reference-help"><div class="form-text" id="f-reference-help">Kept beside the reference this app gives the record.</div></div>
+                    <div><label class="form-label" for="f-description">Description</label><textarea class="form-control" id="f-description" rows="3" maxlength="4000"></textarea></div>
+                    <div class="edit-pair">
+                        <div><label class="form-label" for="f-category">Category</label><input class="form-control" id="f-category" maxlength="60" autocomplete="off" list="category-options"></div>
+                        <div><label class="form-label" for="f-status">Status</label><input class="form-control" id="f-status" maxlength="60" autocomplete="off" list="status-options"></div>
+                    </div>
+                    <datalist id="category-options"><option value="Residential"></option><option value="Agricultural"></option><option value="Commercial"></option><option value="Industrial"></option><option value="Forest"></option><option value="Conservation"></option><option value="Mixed use"></option><option value="Vacant land"></option><option value="Other"></option></datalist>
+                    <datalist id="status-options"><option value="Active"></option><option value="Under review"></option><option value="Planned"></option><option value="Leased"></option><option value="Sold"></option><option value="Archived"></option></datalist>
+                    <div><label class="form-label" for="f-location">Location</label><input class="form-control" id="f-location" maxlength="255" autocomplete="off" aria-describedby="f-location-help"><div class="form-text" id="f-location-help">Village, town or area.</div></div>
+                    <div><label class="form-label" for="f-address">Address</label><textarea class="form-control" id="f-address" rows="2" maxlength="500"></textarea></div>
+                    <div><label class="form-label" for="f-notes">Notes</label><textarea class="form-control" id="f-notes" rows="3" maxlength="4000"></textarea></div>
+                    <h2>Property information</h2>
+                    <div class="edit-pair">
+                        <div><label class="form-label" for="f-survey-ref">Survey plan reference</label><input class="form-control" id="f-survey-ref" maxlength="100" autocomplete="off"></div>
+                        <div><label class="form-label" for="f-survey-date">Survey date</label><input class="form-control" id="f-survey-date" type="date" aria-describedby="f-survey-date-error"><div class="invalid-feedback" id="f-survey-date-error">The survey date cannot be in the future.</div></div>
+                    </div>
+                    <div><label class="form-label" for="f-identification">Identification details</label><input class="form-control" id="f-identification" maxlength="255" autocomplete="off"></div>
+                    <div><label class="form-label" for="f-ownership">Recorded ownership</label><textarea class="form-control" id="f-ownership" rows="2" maxlength="500"></textarea></div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="f-ownership-ok" aria-describedby="f-ownership-error">
+                        <label class="form-check-label" for="f-ownership-ok">I am authorised to record this ownership information. It is saved as I typed it and is not a registered title.</label>
+                        <div class="invalid-feedback" id="f-ownership-error">Tick this, or leave the ownership empty.</div>
+                    </div>
+                    <h2>Other information</h2>
+                    <div id="attr-list" class="attr-list"></div>
+                    <button class="btn btn-secondary btn-sm" type="button" id="attr-add"><i class="bi bi-plus-lg" aria-hidden="true"></i>Add a field</button>
+                    <button class="visually-hidden" type="submit" tabindex="-1">Save changes</button>
+                </form>
+                <div class="side-foot edit-foot">
+                    <span id="save-status" role="status">No unsaved changes</span>
+                    <button type="button" class="btn btn-quiet btn-sm" id="btn-discard" disabled>Discard</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-save" disabled>Save details</button>
+                </div>
+            </section>
+        </aside>
+        <div class="map-failed" id="edit-error" hidden></div>
+        <div class="toast-area" id="toast-area"></div>
+    </div>
+
+    <div class="modal fade" id="save-modal" tabindex="-1" aria-labelledby="save-modal-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="save-modal-title">Save these changes?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="save-summary"></div>
+                    <div class="notice is-error" id="save-error" role="alert" hidden></div>
+                    <label class="form-label mt-3" for="change-description">What changed? (optional)</label>
+                    <input class="form-control" id="change-description" maxlength="500" autocomplete="off">
+                    <p class="muted mt-3 mb-0" id="save-note">The original KML file stays unchanged. Earlier versions are kept and can be restored.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Keep editing</button>
+                    <button type="button" class="btn btn-primary" id="save-confirm" disabled>Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-describedby="confirm-text" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h2 class="modal-title" id="confirm-title"></h2></div>
+                <div class="modal-body"><p class="mb-0" id="confirm-text"></p></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="confirm-keep">Keep editing</button>
+                    <button type="button" class="btn btn-danger" id="confirm-ok">Discard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

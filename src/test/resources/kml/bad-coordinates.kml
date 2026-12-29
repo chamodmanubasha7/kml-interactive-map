@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test file: real places, with deliberately damaged coordinates. -->
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Coordinate problems</name>
+    <!-- 0: a correct point (Sigiriya, Sri Lanka) -->
+    <Placemark>
+      <name>Sigiriya</name>
+      <Point><coordinates>80.7597806,7.9569581,0</coordinates></Point>
+    </Placemark>
+    <!-- 1: latitude 97.96 is outside -90..90 -->
+    <Placemark>
+      <name>Latitude out of range</name>
+      <Point><coordinates>80.7597806,97.9569581,0</coordinates></Point>
+    </Placemark>
+    <!-- 2: no number at all -->
+    <Placemark>
+      <name>Unreadable point</name>
+      <Point><coordinates>not-a-number</coordinates></Point>
+    </Placemark>
+    <!-- 3: spaces after the commas split every coordinate in two (Colombo to Kandy) -->
+    <Placemark>
+      <name>Spaces after commas</name>
+      <LineString><coordinates>79.8612, 6.9271 80.6350, 7.2906</coordinates></LineString>
+    </Placemark>
+    <!-- 4: one longitude (200) out of range; the other three coordinates are drawn -->
+    <Placemark>
+      <name>Line with one bad coordinate</name>
+      <LineString><coordinates>79.8612,6.9271,0 79.9000,6.9600,0 200,7.0000,0 80.0700,7.0900,0</coordinates></LineString>
+    </Placemark>
+    <!-- 5: Galle Fort; its hole has three latitudes out of range, so only the outline is drawn -->
+    <Placemark>
+      <name>Galle Fort with broken hole</name>
+      <Polygon>
+        <outerBoundaryIs><LinearRing><coordinates>80.2140,6.0300,0 80.2210,6.0290,0 80.2230,6.0240,0 80.2170,6.0220,0 80.2130,6.0260,0 80.2140,6.0300,0</coordinates></LinearRing></outerBoundaryIs>
+        <innerBoundaryIs><LinearRing><coordinates>80.2170,96.0270,0 80.2190,96.0270,0 80.2190,6.0255,0 80.2170,6.0255,0 80.2170,96.0270,0</coordinates></LinearRing></innerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <!-- 6: no geometry -->
+    <Placemark>
+      <name>No geometry</name>
+      <description>Only a name and a description.</description>
+    </Placemark>
+  </Document>
+</kml>

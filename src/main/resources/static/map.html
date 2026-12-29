@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Map Viewer: KML MAP</title>
+    <meta name="description" content="Your KML files and land records on satellite and street maps.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="vendor/inter-4.1/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+    <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css">
+    <script src="js/core/motion-ready.js"></script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/map.css">
+    <link rel="stylesheet" href="css/pages/platform.css">
+    <script src="vendor/leaflet-1.9.4/leaflet.js" defer></script>
+    <script src="vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js" defer></script>
+    <script src="vendor/togeojson-7.1.4/togeojson.umd.js" defer></script>
+    <script src="vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/core/site.js" type="module"></script>
+    <script src="js/pages/map.js" type="module"></script>
+</head>
+<body class="is-app page-viewer" data-page="map" data-auth="required">
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><p class="notice is-error">This page needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<header class="nav-bar is-solid">
+    <nav class="nav-inner" aria-label="Main">
+        <a class="nav-logo" href="./">KML MAP</a>
+        <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <div class="nav-menu" id="nav-menu">
+            <ul class="nav-links nav-main">
+                <li><a class="nav-link" href="./" data-page="home">Home</a></li>
+                <li><a class="nav-link" href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                <li><a class="nav-link" href="map.html" data-page="map">Map Viewer</a></li>
+                <li><a class="nav-link" href="files.html" data-page="files">KML Files</a></li>
+                <li><a class="nav-link" href="land.html" data-page="land">Land Analysis</a></li>
+                <li class="nav-more" id="nav-more"><button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-workspace">Workspace<i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+                    <div class="nav-flyout" id="nav-workspace" hidden>
+                        <a href="intel.html" data-page="intel">Land intelligence</a>
+                        <a href="portfolio.html" data-page="portfolio">Portfolio</a>
+                        <a href="projects.html" data-page="projects">Projects</a>
+                        <a href="field.html" data-page="field">Field inspection</a>
+                        <a href="compare.html" data-page="compare">Compare pictures</a>
+                        <a href="report.html" data-page="report">Report designer</a>
+                    </div></li>
+                <li><a class="nav-link" href="about.html" data-page="about">About</a></li>
+            </ul>
+            <div class="nav-account">
+                <div id="nav-bell"></div>
+                <ul class="nav-links" data-for="guest" hidden>
+                    <li><a class="nav-link" href="login.html" data-page="login">Log in</a></li>
+                    <li><a class="btn btn-primary btn-sm" href="register.html">Create account</a></li>
+                </ul>
+                <div id="nav-profile"></div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" class="viewer" tabindex="-1">
+    <h1 class="visually-hidden">Map Viewer</h1>
+    <div id="map" class="viewer-map" role="application" aria-label="Map of your KML files. Use the arrow keys to move and plus or minus to zoom."></div>
+
+    <div class="viewer-bar" id="viewer-bar">
+        <button type="button" class="icon-btn bar-float" id="panel-open" aria-label="Show files and land records" hidden><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button>
+        <form class="search-field map-search" id="search-form" role="search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input class="form-control" id="search-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search files, land or coordinates"
+                   role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-label="Search your files, land records and placemarks, or type latitude, longitude">
+            <button type="button" class="icon-btn search-clear" id="search-clear" aria-label="Clear the search" hidden><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+            <div class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+        </form>
+        <button type="button" class="btn btn-primary" id="upload-button"><i class="bi bi-upload" aria-hidden="true"></i><span class="btn-label">Upload</span></button>
+        <div class="bar-end">
+            <div id="style-slot"></div>
+            <div class="bar-float" id="fullscreen-slot"></div>
+        </div>
+    </div>
+
+    <aside class="viewer-side is-left" id="side" aria-label="Files and land records">
+        <button type="button" class="sheet-handle" id="side-handle" aria-expanded="false" aria-label="Open the panel"></button>
+        <div class="side-tabs">
+            <div class="tabs is-switch" role="tablist" aria-label="Show">
+                <button type="button" class="tab" role="tab" id="tab-files" aria-controls="pane-files" aria-selected="true">Files <span class="count" id="files-count"></span></button>
+                <button type="button" class="tab" role="tab" id="tab-lands" aria-controls="pane-lands" aria-selected="false" tabindex="-1">Lands <span class="count" id="lands-count"></span></button>
+                <button type="button" class="tab" role="tab" id="tab-tools" aria-controls="pane-tools" aria-selected="false" tabindex="-1">Tools</button>
+            </div>
+            <button type="button" class="icon-btn side-collapse" id="panel-close" aria-label="Hide this panel"><i class="bi bi-chevron-double-left" aria-hidden="true"></i></button>
+        </div>
+        <section class="side-pane" id="pane-files" role="tabpanel" aria-labelledby="tab-files">
+            <div class="side-scroll">
+                <div id="upload-box" class="side-pad" hidden>
+                    <ul class="uploads" id="uploads" aria-label="Uploads" hidden></ul>
+                    <button type="button" class="link-btn" id="uploads-close">Close upload results</button>
+                </div>
+                <div class="side-pad" id="files-tools" hidden>
+                    <div class="search-field">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="search" class="form-control form-control-sm" id="files-filter" placeholder="Filter files" aria-label="Filter files by name" autocomplete="off">
+                    </div>
+                    <div class="side-actions">
+                        <button type="button" id="show-all">Show all</button>
+                        <button type="button" id="hide-all">Hide all</button>
+                        <button type="button" id="zoom-all">Zoom to all</button>
+                    </div>
+                </div>
+                <div id="files-loading" class="side-pad late" role="status" aria-label="Loading your files"><span class="skeleton mb-2" style="height:44px"></span><span class="skeleton mb-2" style="height:44px"></span><span class="skeleton" style="height:44px"></span></div>
+                <div id="files-error" class="side-pad" role="alert" hidden></div>
+                <div id="files-empty" class="empty" hidden>
+                    <h2>No files yet</h2>
+                    <p>A KML file holds the shape and position of places, such as a land boundary exported from Google Earth or a GIS.</p>
+                    <button type="button" class="btn btn-primary" id="empty-upload"><i class="bi bi-upload" aria-hidden="true"></i>Upload KML</button>
+                </div>
+                <p id="files-no-match" class="side-note" hidden>No file name matches.</p>
+                <ul class="layers" id="file-list" aria-label="KML files"></ul>
+            </div>
+            <div class="side-foot"><button type="button" class="btn btn-quiet btn-sm" data-bs-toggle="modal" data-bs-target="#style-dialog"><i class="bi bi-palette" aria-hidden="true"></i>Map colours and labels</button></div>
+        </section>
+        <section class="side-pane" id="pane-lands" role="tabpanel" aria-labelledby="tab-lands" hidden>
+            <div class="side-scroll">
+                <div class="side-pad" id="lands-tools" hidden>
+                    <div class="search-field">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="search" class="form-control form-control-sm" id="lands-filter" placeholder="Filter land records" aria-label="Filter land records by name, reference or file" autocomplete="off">
+                    </div>
+                </div>
+                <p id="lands-message" class="side-note" role="status"></p>
+                <ul class="land-list" id="land-list" aria-label="Land records"></ul>
+            </div>
+        </section>
+        <section class="side-pane" id="pane-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+            <div class="side-scroll studio" id="studio"></div>
+        </section>
+    </aside>
+
+    <aside class="viewer-side is-right is-closed" id="selection" aria-labelledby="sel-title">
+        <button type="button" class="sheet-handle" id="selection-handle" aria-expanded="false" aria-label="Open the panel"></button>
+        <div class="sel-head">
+            <div><h2 class="sel-title" id="sel-title" tabindex="-1"></h2><div class="sel-sub" id="sel-sub"></div></div>
+            <button type="button" class="icon-btn" id="sel-zoom" aria-label="Zoom to the selection"><i class="bi bi-zoom-in" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn" id="sel-close" aria-label="Close the selection"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="side-scroll" id="sel-content"></div>
+    </aside>
+
+    <input type="file" id="file-input" accept=".kml,application/vnd.google-earth.kml+xml" multiple hidden>
+    <div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+    <div class="drop-overlay" id="drop-overlay" hidden>Drop files to upload them</div>
+    <div class="toast-area" id="toast-area"></div>
+    <div class="modal fade" id="style-dialog" tabindex="-1" aria-labelledby="style-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <form class="modal-content style-form" id="style-form">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="style-title">Map colours and labels</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <fieldset>
+                        <legend>Colours</legend>
+                        <div class="segments" role="group" aria-label="Colour set">
+                            <button type="button" class="segment" data-preset="standard">Standard</button>
+                            <button type="button" class="segment" data-preset="blue">Blue</button>
+                        </div>
+                        <p class="form-text mt-2 mb-2">Standard draws boundaries white on satellite imagery and dark green on street maps.</p>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="style-kml" name="useKmlStyles">
+                            <label class="form-check-label" for="style-kml">Use the colours from the KML files</label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Polygons</legend>
+                        <div class="style-row"><label for="style-polygon-stroke">Boundary</label><input type="color" class="form-control form-control-color" id="style-polygon-stroke" name="polygonStroke"></div>
+                        <div class="style-row"><label for="style-polygon-fill">Fill</label><input type="color" class="form-control form-control-color" id="style-polygon-fill" name="polygonFill"></div>
+                        <div class="style-row"><label for="style-polygon-opacity">Fill strength</label><input type="range" class="form-range" id="style-polygon-opacity" name="polygonOpacity" min="0" max="1" step="0.05"><output for="style-polygon-opacity"></output></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Routes</legend>
+                        <div class="style-row"><label for="style-line-color">Line</label><input type="color" class="form-control form-control-color" id="style-line-color" name="lineColor"></div>
+                        <div class="style-row"><label for="style-line-width">Thickness</label><input type="range" class="form-range" id="style-line-width" name="lineWidth" min="1" max="12" step="1"><output for="style-line-width"></output></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Locations</legend>
+                        <div class="style-row"><label for="style-point-color">Marker</label><input type="color" class="form-control form-control-color" id="style-point-color" name="pointColor"></div>
+                        <div class="style-row"><label for="style-point-size">Marker size</label><input type="range" class="form-range" id="style-point-size" name="pointSize" min="0.75" max="1.75" step="0.05"><output for="style-point-size"></output></div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="style-cluster" name="cluster">
+                            <label class="form-check-label" for="style-cluster">Group markers that are close together</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="style-labels" name="labels">
+                            <label class="form-check-label" for="style-labels">Always show names</label>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-quiet me-auto" data-action="reset-style">Reset to standard</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Done</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal fade" id="delete-dialog" tabindex="-1" aria-labelledby="delete-title" aria-describedby="delete-text" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h2 class="modal-title" id="delete-title">Delete this file?</h2></div>
+                <div class="modal-body" id="delete-text"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="delete-cancel">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="delete-confirm">Delete file</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
