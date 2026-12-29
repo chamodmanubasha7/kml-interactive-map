@@ -2,8 +2,8 @@
 
 Thank you for your interest in KML Interactive Map.
 
-The project has no open-source license yet (see [License](README.md#license)). Please open an issue before you start on a larger
-change, so that we can agree on it first.
+Please open an issue before you start on a larger change, so that we can agree on it first. Contributions are released under the
+project's [MIT License](LICENSE).
 
 ## Report a problem
 

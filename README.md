@@ -13,6 +13,7 @@ boundaries, study what surrounds them, and work on them with other people.
 ![Leaflet 1.9](https://img.shields.io/badge/Leaflet-1.9-199900?logo=leaflet&logoColor=white)
 ![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 [Quick start](#installation-and-setup) · [Features](#key-features) · [Screenshots](#screenshots) · [Architecture](#system-architecture) · [Documentation](#documentation)
 
@@ -437,10 +438,10 @@ to propose a change.
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by the author. Please ask before you copy, change or
-redistribute the code.
+The code is released under the [MIT License](LICENSE).
 
-Libraries, map services, data and pictures keep their own licenses, which are listed in [CREDITS.md](CREDITS.md).
+Libraries, map services, data and pictures keep their own licenses, which are listed in [CREDITS.md](CREDITS.md). Some data
+sources limit commercial use; see [External data](docs/configuration.md#external-data).
 
 ## Author
 
